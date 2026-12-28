@@ -85,7 +85,7 @@ function ProgressDot({
       className="relative h-1.5 rounded-full overflow-hidden transition-[width] duration-300"
       style={{
         width: active ? "1.75rem" : "0.4rem",
-        background: active ? "rgba(199,125,141,0.28)" : "rgba(41,37,34,0.16)",
+        background: active ? "rgba(107,117,71,0.28)" : "rgba(35,37,28,0.16)",
       }}
     >
       {active && !reduceMotion && (
@@ -223,7 +223,7 @@ export default function Gallery() {
         className="pointer-events-none absolute inset-x-0 top-1/3 h-[50%] opacity-60"
         style={{
           background:
-            "radial-gradient(ellipse 70% 55% at 50% 40%, rgba(212,120,138,0.12), transparent 70%)",
+            "radial-gradient(ellipse 70% 55% at 50% 40%, rgba(107,117,71,0.12), transparent 70%)",
         }}
       />
 
@@ -246,7 +246,7 @@ export default function Gallery() {
             aria-hidden
             className="mt-5 block h-px origin-left"
             style={{
-              background: "rgba(212,120,138,0.35)",
+              background: "rgba(107,117,71,0.35)",
               maxWidth: "6rem",
             }}
             initial={{ scaleX: 0 }}
@@ -402,11 +402,11 @@ function NavButton({
       aria-label={label}
       className="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95"
       style={{
-        background: "rgba(255,249,242,0.82)",
+        background: "rgba(251,251,246,0.82)",
         backdropFilter: "blur(10px)",
-        border: "1px solid rgba(199,125,141,0.28)",
+        border: "1px solid rgba(107,117,71,0.28)",
         color: "var(--ink-mid)",
-        boxShadow: "0 8px 24px rgba(41,37,34,0.08)",
+        boxShadow: "0 8px 24px rgba(35,37,28,0.08)",
       }}
     >
       <Chevron dir={dir} />
@@ -461,8 +461,8 @@ function CoverSlide({
         maxHeight: "100%",
         background: "var(--parchment)",
         boxShadow: isActive
-          ? "0 22px 50px rgba(41,37,34,0.18)"
-          : "0 10px 28px rgba(41,37,34,0.08)",
+          ? "0 22px 50px rgba(35,37,28,0.18)"
+          : "0 10px 28px rgba(35,37,28,0.08)",
         transformStyle: "preserve-3d",
         zIndex: z,
         pointerEvents: visible ? "auto" : "none",

@@ -4,13 +4,13 @@ export default function Footer() {
   return (
     <footer
       className="py-20 border-t"
-      style={{ background: "var(--ivory-2)", borderColor: "rgba(212,120,138,0.15)" }}
+      style={{ background: "var(--ivory-2)", borderColor: "rgba(107,117,71,0.15)" }}
     >
       <div className="max-w-7xl mx-auto px-6 text-center">
         {/* Monogram watermark */}
         <p
           className="font-serif italic mb-6"
-          style={{ fontSize: "clamp(3rem, 8vw, 6rem)", color: "rgba(212,120,138,0.12)", lineHeight: 1 }}
+          style={{ fontSize: "clamp(3rem, 8vw, 6rem)", color: "rgba(107,117,71,0.12)", lineHeight: 1 }}
         >
           A × A
         </p>
@@ -26,7 +26,7 @@ export default function Footer() {
           className="text-xs tracking-[0.25em] uppercase mb-8"
           style={{ color: "var(--blush)" }}
         >
-          {wedding.weddingDateDisplay} &nbsp;·&nbsp; {wedding.event.venue}, Trivandrum
+          {wedding.weddingDateDisplay} &nbsp;·&nbsp; {wedding.event.venue}
         </p>
 
         <p
@@ -48,9 +48,11 @@ export default function Footer() {
             </svg>
             {wedding.contact.phone}
           </a>
+          {(wedding.event.mapLink || wedding.event.receptionLocation.mapLink) && (
+          <>
           <span style={{ color: "var(--border)" }}>·</span>
           <a
-            href={wedding.event.mapLink}
+            href={wedding.event.mapLink || wedding.event.receptionLocation.mapLink}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-xs transition-colors"
@@ -60,23 +62,25 @@ export default function Footer() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            Get Directions
+            {wedding.event.mapLink ? "Get Directions" : "Reception Location"}
           </a>
+          </>
+          )}
         </div>
 
         {/* Hashtag */}
         <p
           className="text-xs tracking-[0.2em] mb-10"
-          style={{ color: "rgba(44,36,32,0.25)" }}
+          style={{ color: "rgba(35,37,28,0.25)" }}
         >
           {wedding.hashtag}
         </p>
 
         <p
           className="text-[0.6rem] tracking-widest uppercase"
-          style={{ color: "rgba(44,36,32,0.2)" }}
+          style={{ color: "rgba(35,37,28,0.2)" }}
         >
-          Made with love for Arun &amp; Anusree
+          Made with love for {wedding.groom} &amp; {wedding.bride}
         </p>
       </div>
     </footer>

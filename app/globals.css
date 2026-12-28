@@ -2,34 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Design tokens — Coastal Romance ─────── */
+/* ── Design tokens — Misty Meadow ─────────
+   Drawn from the pre-wedding shoot: olive meadow grass, misty
+   blue-grey sky, powder-blue outfits and straw-gold light.        */
 :root {
-  /* backgrounds */
-  --ivory:       #faf8f5;
-  --ivory-2:     #f5f0ea;
-  --ivory-3:     #ede6dc;
-  --parchment:   #e8dfd3;
+  /* backgrounds — soft, faintly green-tinted mist */
+  --ivory:       #f7f7f2;
+  --ivory-2:     #eff1e9;
+  --ivory-3:     #e4e8dd;
+  --parchment:   #dde2d4;
   --warm-white:  #ffffff;
-  --soft-ivory:  #fff9f2;
+  --soft-ivory:  #fbfbf6;
 
-  /* accents */
-  --blush:       #c77d8d;   /* muted rose — from her pink dress */
-  --blush-l:     #d9a0ab;
-  --blush-d:     #a86372;
-  --rose:        #b45c6e;
+  /* primary accent — olive meadow green (names kept for compatibility) */
+  --blush:       #636d41;
+  --blush-l:     #a4ad80;
+  --blush-d:     #545c37;
+  --rose:        #5d6a3c;
 
   /* secondary */
-  --sage:        #8fa68a;
-  --sage-l:      #b3c9af;
-  --sand:        #c9a97b;
-  --sand-l:      #e0c9a0;
+  --sage:        #8ea8bc;   /* powder blue — from their outfits */
+  --sage-l:      #c4d4e0;
+  --sand:        #9c8146;   /* straw gold — from the meadow grass */
+  --sand-l:      #dbc68e;
 
   /* text */
-  --ink:         #292522;   /* warm charcoal */
-  --ink-soft:    #3a342f;   /* softer display ink over bright photos */
-  --ink-mid:     #4a433e;
-  --muted:       rgba(41, 37, 34, 0.48);
-  --border:      rgba(41, 37, 34, 0.12);
+  --ink:         #23251c;   /* deep olive charcoal */
+  --ink-soft:    #2f3226;   /* softer display ink over bright photos */
+  --ink-mid:     #464a3b;
+  --muted:       rgba(35, 37, 28, 0.52);
+  --border:      rgba(35, 37, 28, 0.12);
 
   /* legacy names kept for component compatibility */
   --midnight:    var(--ivory);
@@ -90,9 +92,9 @@ h1, h2, h3, .serif {
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
     background 0.35s ease;
-  border: 1px solid rgba(199, 125, 141, 0.35);
+  border: 1px solid rgba(107,117,71, 0.35);
   border-radius: 9999px;
-  box-shadow: 0 3px 14px rgba(168, 99, 114, 0.22);
+  box-shadow: 0 3px 14px rgba(84,92,55, 0.22);
   cursor: pointer;
   white-space: nowrap;
   box-sizing: border-box;
@@ -100,7 +102,7 @@ h1, h2, h3, .serif {
 }
 .btn-coral:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(168, 99, 114, 0.32);
+  box-shadow: 0 8px 22px rgba(84,92,55, 0.32);
   background: linear-gradient(135deg, var(--blush-l), var(--blush));
 }
 .btn-coral:focus-visible {
@@ -113,7 +115,7 @@ h1, h2, h3, .serif {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid rgba(44, 36, 32, 0.2);
+  border: 1px solid rgba(35,37,28, 0.2);
   color: var(--ink);
   padding: 0.875rem 2.25rem;
   font-size: 0.75rem;
@@ -127,7 +129,7 @@ h1, h2, h3, .serif {
 }
 .btn-ghost:hover {
   border-color: var(--blush);
-  background: rgba(212, 120, 138, 0.08);
+  background: rgba(107,117,71, 0.08);
 }
 
 /* ── Form inputs ────────────────────────────── */
@@ -184,7 +186,7 @@ h1, h2, h3, .serif {
 
 /* ── Lightbox overrides ─────────────────────── */
 .yarl__root {
-  --yarl__color_backdrop: rgba(250, 248, 245, 0.97) !important;
+  --yarl__color_backdrop: rgba(247,247,242, 0.97) !important;
 }
 .yarl__button {
   color: var(--ink) !important;
@@ -266,14 +268,14 @@ h1, h2, h3, .serif {
 
 /* ── Card surfaces ──────────────────────────── */
 .card-blush {
-  background: linear-gradient(145deg, rgba(212,120,138,0.07) 0%, rgba(212,120,138,0.02) 100%);
-  border: 1px solid rgba(212,120,138,0.18);
+  background: linear-gradient(145deg, rgba(107,117,71,0.07) 0%, rgba(107,117,71,0.02) 100%);
+  border: 1px solid rgba(107,117,71,0.18);
   backdrop-filter: blur(8px);
 }
 
 .card-ivory {
-  background: linear-gradient(145deg, rgba(255,255,255,0.85) 0%, rgba(250,248,245,0.7) 100%);
-  border: 1px solid rgba(44,36,32,0.1);
+  background: linear-gradient(145deg, rgba(255,255,255,0.85) 0%, rgba(247,247,242,0.7) 100%);
+  border: 1px solid rgba(35,37,28,0.1);
   backdrop-filter: blur(12px);
 }
 

@@ -8,7 +8,7 @@ export default function WaFloat() {
   useEffect(() => {
     const url = window.location.href;
     const text = encodeURIComponent(
-      `💍 *${wedding.groomFull} & ${wedding.brideFull}*\n\nYou are cordially invited to our wedding!\n\n📅 ${wedding.weddingDateDisplay}\n📍 ${wedding.event.venue}, Trivandrum\n⏰ Arrival: ${wedding.event.arrival}\n\nView invitation 👇\n${url}`
+      `💍 *${wedding.groomFull} & ${wedding.brideFull}*\n\nYou are cordially invited to our wedding!\n\n📅 ${wedding.weddingDateDisplay}\n📍 ${wedding.event.venue}\n⏰ Muhurtham: ${wedding.event.muhurthamStart} – ${wedding.event.muhurthamEnd}\n🎉 Reception: ${wedding.event.reception} at ${wedding.event.receptionLocation.name}\n🗺️ ${wedding.event.receptionLocation.mapLink}\n\nView invitation 👇\n${url}`
     );
     setHref(`https://wa.me/?text=${text}`);
   }, []);

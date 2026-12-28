@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "/",
-    siteName: "Arun & Anusree Wedding",
+    siteName: `${wedding.groom} & ${wedding.bride} Wedding`,
     title: wedding.seo.title,
     description: wedding.seo.description,
     images: [
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Arun & Anusree — Wedding Invitation · November 8, 2026",
+        alt: `${wedding.groom} & ${wedding.bride} — Wedding Invitation · ${wedding.weddingDateDisplay}`,
         type: "image/jpeg",
       },
     ],
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#faf8f5",
+  themeColor: "#f7f7f2",
   viewportFit: "cover",
 };
 

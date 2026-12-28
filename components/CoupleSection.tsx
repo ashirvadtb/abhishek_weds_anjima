@@ -47,20 +47,20 @@ export default function CoupleSection() {
               style={{
                 background: "rgba(255,255,255,0.88)",
                 backdropFilter: "blur(16px)",
-                border: "1px solid rgba(212,120,138,0.2)",
+                border: "1px solid rgba(107,117,71,0.2)",
               }}
             >
               <p
                 className="font-serif italic text-3xl"
                 style={{ color: "var(--blush)" }}
               >
-                08.11
+                10.01
               </p>
               <p
                 className="text-[0.6rem] tracking-[0.2em] uppercase mt-1"
                 style={{ color: "var(--muted)" }}
               >
-                2026
+                2027
               </p>
             </div>
           </div>

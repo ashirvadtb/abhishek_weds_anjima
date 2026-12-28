@@ -29,9 +29,14 @@ function Fade({
 
 export default function DateVenue() {
   const ev = wedding.event;
+  const rv = ev.receptionLocation;
+  // Map column: wedding venue map if set, otherwise the reception venue map
+  const mapEmbed = ev.mapEmbed || rv.mapEmbed;
+  const mapLink = ev.mapEmbed ? ev.mapLink : rv.mapLink;
   const calStart = wedding.weddingDateTime.replace(/[-:]/g, "");
-  const calEnd = calStart.slice(0, 8) + "123000"; 
-  const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${ev.title} - ${wedding.groom} & ${wedding.bride}`)}&dates=${calStart}/${calEnd}&details=${encodeURIComponent(wedding.seo.description)}&location=${encodeURIComponent(`${ev.venue}, ${ev.address}`)}`;
+  const calEnd = wedding.weddingEndDateTime.replace(/[-:]/g, "");
+  const location = [ev.venue, ev.address].filter(Boolean).join(", ");
+  const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${ev.title} - ${wedding.groom} & ${wedding.bride}`)}&dates=${calStart}/${calEnd}&details=${encodeURIComponent(wedding.seo.description)}&location=${encodeURIComponent(location)}`;
 
   return (
     <section
@@ -62,7 +67,7 @@ export default function DateVenue() {
                 style={{
                   background: "rgba(255,255,255,0.75)",
                   backdropFilter: "blur(12px)",
-                  borderColor: "rgba(212,120,138,0.18)",
+                  borderColor: "rgba(107,117,71,0.18)",
                 }}
               >
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[var(--coral)] opacity-[0.05] blur-[40px] group-hover:opacity-[0.15] transition-opacity duration-500 pointer-events-none" />
@@ -77,7 +82,8 @@ export default function DateVenue() {
                   className="text-sm mt-1"
                   style={{ color: "var(--muted)", fontWeight: 300 }}
                 >
-                  {wedding.weddingDay} &nbsp;·&nbsp; {wedding.malayalamDate}
+                  {wedding.weddingDay}
+                  {wedding.malayalamDate && <> &nbsp;·&nbsp; {wedding.malayalamDate}</>}
                 </p>
                 <a
                   href={calUrl}
@@ -101,12 +107,13 @@ export default function DateVenue() {
                 style={{
                   background: "rgba(255,255,255,0.75)",
                   backdropFilter: "blur(12px)",
-                  borderColor: "rgba(212,120,138,0.18)",
+                  borderColor: "rgba(107,117,71,0.18)",
                 }}
               >
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[var(--coral)] opacity-[0.05] blur-[40px] group-hover:opacity-[0.15] transition-opacity duration-500 pointer-events-none" />
                 <span className="eyebrow">Schedule</span>
                 <div className="space-y-4 mt-1">
+                  {ev.arrival && (
                   <div className="flex items-start gap-4">
                     <span
                       className="mt-1 block w-2 h-2 rounded-full flex-shrink-0"
@@ -122,6 +129,7 @@ export default function DateVenue() {
                       </p>
                     </div>
                   </div>
+                  )}
                   <div className="flex items-start gap-4">
                     <span
                       className="mt-1 block w-2 h-2 rounded-full flex-shrink-0"
@@ -137,6 +145,31 @@ export default function DateVenue() {
                       </p>
                     </div>
                   </div>
+                  {!ev.noReception && ev.reception && (
+                    <div className="flex items-start gap-4">
+                      <span
+                        className="mt-1 block w-2 h-2 rounded-full flex-shrink-0"
+                        style={{ background: "var(--coral)" }}
+                      />
+                      <div>
+                        <p className="text-sm font-medium">Reception</p>
+                        <p
+                          className="font-serif text-2xl"
+                          style={{ color: "var(--coral)" }}
+                        >
+                          {ev.reception}
+                        </p>
+                        {ev.receptionVenue && (
+                          <p
+                            className="text-sm mt-1"
+                            style={{ color: "var(--muted)", fontWeight: 300 }}
+                          >
+                            {ev.receptionVenue}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </Fade>
@@ -147,7 +180,7 @@ export default function DateVenue() {
                 className="p-8 rounded-2xl border shadow-md"
                 style={{
                   background: "rgba(255,255,255,0.75)",
-                  borderColor: "rgba(212,120,138,0.18)",
+                  borderColor: "rgba(107,117,71,0.18)",
                 }}
               >
                 <span className="eyebrow">Venue</span>
@@ -157,12 +190,15 @@ export default function DateVenue() {
                 >
                   {ev.venue}
                 </p>
+                {ev.address && (
                 <p
                   className="text-sm mt-2"
                   style={{ color: "var(--muted)", fontWeight: 300 }}
                 >
                   {ev.address}
                 </p>
+                )}
+                {ev.mapLink && (
                 <a
                   href={ev.mapLink}
                   target="_blank"
@@ -191,8 +227,68 @@ export default function DateVenue() {
                   </svg>
                   Open in Maps
                 </a>
+                )}
               </div>
             </Fade>
+
+            {/* Reception venue block */}
+            {!ev.noReception && (
+            <Fade delay={300}>
+              <div
+                className="p-8 rounded-2xl border shadow-md"
+                style={{
+                  background: "rgba(255,255,255,0.75)",
+                  borderColor: "rgba(107,117,71,0.18)",
+                }}
+              >
+                <span className="eyebrow">Reception Venue</span>
+                <p
+                  className="font-serif"
+                  style={{ fontSize: "clamp(1.5rem, 3vw, 2.2rem)", lineHeight: 1.2 }}
+                >
+                  {rv.name}
+                </p>
+                {rv.address && (
+                <p
+                  className="text-sm mt-2"
+                  style={{ color: "var(--muted)", fontWeight: 300 }}
+                >
+                  {rv.address}
+                </p>
+                )}
+                {rv.mapLink && (
+                <a
+                  href={rv.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-4 text-xs tracking-widest uppercase"
+                  style={{ color: "var(--coral)" }}
+                >
+                  <svg
+                    className="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  Open in Maps
+                </a>
+                )}
+              </div>
+            </Fade>
+            )}
 
             {/* No reception note */}
             {ev.noReception && (
@@ -202,7 +298,7 @@ export default function DateVenue() {
                   style={{
                     borderLeft: "2px solid var(--coral)",
                     color: "var(--muted)",
-                    background: "linear-gradient(90deg, rgba(212, 175, 55, 0.08) 0%, rgba(255,255,255,0.02) 100%)",
+                    background: "linear-gradient(90deg, rgba(176,146,79, 0.08) 0%, rgba(255,255,255,0.02) 100%)",
                   }}
                 >
                   There will be no evening reception. We look forward to
@@ -213,30 +309,32 @@ export default function DateVenue() {
           </div>
 
           {/* Right — Google Maps */}
+          {mapEmbed && (
           <Fade delay={200} className="h-full">
             <div
               className="overflow-hidden border rounded-2xl shadow-lg h-full min-h-[440px] relative group"
-              style={{ borderColor: "rgba(212,120,138,0.2)" }}
+              style={{ borderColor: "rgba(107,117,71,0.2)" }}
             >
               <iframe
-                src={ev.mapEmbed}
+                src={mapEmbed}
                 className="w-full h-full min-h-[440px] border-none"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Venue map"
+                title={ev.mapEmbed ? "Venue map" : "Reception venue map"}
                 allowFullScreen
                 style={{ filter: "none" }}
               />
             </div>
             <a
-              href={ev.mapLink}
+              href={mapLink}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-coral mt-4 w-full flex justify-center"
             >
-              Get Directions
+              {ev.mapEmbed ? "Get Directions" : "Directions to Reception"}
             </a>
           </Fade>
+          )}
         </div>
       </div>
     </section>

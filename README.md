@@ -1,4 +1,4 @@
-# 💍 Arun & Anusree — Wedding Invitation
+# 💍 Abhishek & Anjima — Wedding Invitation
 
 Modern, dark-themed Next.js 14 wedding website.
 

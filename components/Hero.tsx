@@ -41,7 +41,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         <Image
           src={wedding.heroImage}
-          alt="Arun & Anusree walking on the beach"
+          alt={`${wedding.groom} & ${wedding.bride}`}
           fill
           className="object-cover object-[center_40%] md:object-[center_35%]"
           priority
@@ -52,7 +52,7 @@ export default function Hero() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(41,37,34,0.16) 0%, transparent 14%), linear-gradient(90deg, rgba(250,248,245,0.22) 0%, rgba(250,248,245,0.06) 28%, transparent 52%), linear-gradient(180deg, transparent 78%, rgba(250,248,245,0.28) 100%)",
+              "linear-gradient(180deg, rgba(35,37,28,0.16) 0%, transparent 14%), linear-gradient(90deg, rgba(247,247,242,0.22) 0%, rgba(247,247,242,0.06) 28%, transparent 52%), linear-gradient(180deg, transparent 78%, rgba(247,247,242,0.28) 100%)",
           }}
         />
       </div>
@@ -70,7 +70,7 @@ export default function Hero() {
               className="text-[0.58rem] md:text-[0.68rem] tracking-[0.26em] uppercase font-medium"
               style={{
                 color: "var(--blush-d)",
-                textShadow: "0 1px 8px rgba(255,249,242,0.7)",
+                textShadow: "0 1px 8px rgba(251,251,246,0.7)",
               }}
             >
               {wedding.weddingDateDisplay} · {wedding.weddingDay}
@@ -82,7 +82,7 @@ export default function Hero() {
             style={{
               color: "var(--ink-soft)",
               fontWeight: 300,
-              textShadow: "0 2px 22px rgba(255,249,242,0.55)",
+              textShadow: "0 2px 22px rgba(251,251,246,0.55)",
             }}
           >
             <span
@@ -124,7 +124,7 @@ export default function Hero() {
                 style={
                   i > 0
                     ? {
-                        borderLeft: "1px solid rgba(199,125,141,0.35)",
+                        borderLeft: "1px solid rgba(107,117,71,0.35)",
                         paddingLeft: "0.55rem",
                       }
                     : undefined
@@ -136,7 +136,7 @@ export default function Hero() {
                     fontSize: "clamp(1.2rem, 3.2vw, 2.5rem)",
                     color: "var(--ink-soft)",
                     fontWeight: 400,
-                    textShadow: "0 1px 12px rgba(255,249,242,0.55)",
+                    textShadow: "0 1px 12px rgba(251,251,246,0.55)",
                   }}
                 >
                   {pad(v)}

@@ -26,7 +26,7 @@ export default function Navbar() {
   }, []);
 
   const markColor = scrolled ? "var(--blush)" : "var(--ivory)";
-  const ampColor = scrolled ? "var(--sand)" : "rgba(255,249,242,0.85)";
+  const ampColor = scrolled ? "var(--sand)" : "rgba(251,251,246,0.85)";
   const iconColor = scrolled ? "var(--ink)" : "var(--ivory)";
   const linkColor = scrolled ? "var(--ink-mid)" : "var(--ivory)";
 
@@ -38,9 +38,9 @@ export default function Navbar() {
       style={
         scrolled
           ? {
-              background: "rgba(250,248,245,0.92)",
-              borderColor: "rgba(44,36,32,0.1)",
-              boxShadow: "0 4px 24px rgba(44,36,32,0.08)",
+              background: "rgba(247,247,242,0.92)",
+              borderColor: "rgba(35,37,28,0.1)",
+              boxShadow: "0 4px 24px rgba(35,37,28,0.08)",
             }
           : {}
       }
@@ -57,7 +57,7 @@ export default function Navbar() {
             color: markColor,
             fontSize: "clamp(1.15rem, 2vw, 1.4rem)",
             fontWeight: 400,
-            textShadow: scrolled ? "none" : "0 1px 14px rgba(41,37,34,0.35)",
+            textShadow: scrolled ? "none" : "0 1px 14px rgba(35,37,28,0.35)",
             outlineColor: "var(--blush)",
           }}
         >
@@ -80,7 +80,7 @@ export default function Navbar() {
                 className="text-[0.7rem] tracking-[0.22em] uppercase transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm"
                 style={{
                   color: linkColor,
-                  textShadow: scrolled ? "none" : "0 1px 10px rgba(41,37,34,0.3)",
+                  textShadow: scrolled ? "none" : "0 1px 10px rgba(35,37,28,0.3)",
                   outlineColor: "var(--blush)",
                 }}
               >
@@ -108,7 +108,7 @@ export default function Navbar() {
               ${open && i === 2 ? "-rotate-45 -translate-y-[6.5px]" : ""}`}
               style={{
                 background: iconColor,
-                boxShadow: scrolled ? "none" : "0 1px 8px rgba(41,37,34,0.3)",
+                boxShadow: scrolled ? "none" : "0 1px 8px rgba(35,37,28,0.3)",
               }}
             />
           ))}
@@ -121,8 +121,8 @@ export default function Navbar() {
           open ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
         }`}
         style={{
-          background: "rgba(250,248,245,0.96)",
-          border: open ? "1px solid rgba(199,125,141,0.2)" : "1px solid transparent",
+          background: "rgba(247,247,242,0.96)",
+          border: open ? "1px solid rgba(107,117,71,0.2)" : "1px solid transparent",
         }}
       >
         <ul className="px-6 py-8 flex flex-col gap-6 items-center">
