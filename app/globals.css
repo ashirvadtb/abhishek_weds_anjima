@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens — Coastal Romance ─────── */
+:root {
+  /* backgrounds */
+  --ivory:       #faf8f5;
+  --ivory-2:     #f5f0ea;
+  --ivory-3:     #ede6dc;
+  --parchment:   #e8dfd3;
+  --warm-white:  #ffffff;
+  --soft-ivory:  #fff9f2;
+
+  /* accents */
+  --blush:       #c77d8d;   /* muted rose — from her pink dress */
+  --blush-l:     #d9a0ab;
+  --blush-d:     #a86372;
+  --rose:        #b45c6e;
+
+  /* secondary */
+  --sage:        #8fa68a;
+  --sage-l:      #b3c9af;
+  --sand:        #c9a97b;
+  --sand-l:      #e0c9a0;
+
+  /* text */
+  --ink:         #292522;   /* warm charcoal */
+  --ink-soft:    #3a342f;   /* softer display ink over bright photos */
+  --ink-mid:     #4a433e;
+  --muted:       rgba(41, 37, 34, 0.48);
+  --border:      rgba(41, 37, 34, 0.12);
+
+  /* legacy names kept for component compatibility */
+  --midnight:    var(--ivory);
+  --ink-2:       var(--ivory-2);
+  --ink-3:       var(--ivory-3);
+  --coral:       var(--blush);
+  --coral-l:     var(--blush-l);
+  --coral-d:     var(--blush-d);
+  --gold:        var(--sand);
+  --gold-l:      var(--sand-l);
+  --gold-d:      var(--sand);
+  --white:       var(--ink);
+  --off-white:   var(--ink-mid);
+}
+
+/* ── Base ───────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+h1, h2, h3, .serif {
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ivory-2); }
+::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 2px; }
+
+/* ── Utilities ──────────────────────────────── */
+.text-coral   { color: var(--blush); }
+.text-gold    { color: var(--sand); }
+.text-muted   { color: var(--muted); }
+.bg-ink       { background: var(--ivory-2); }
+.bg-ink-2     { background: var(--ivory-3); }
+
+/* ── Button styles ──────────────────────────── */
+.btn-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--blush), var(--blush-d));
+  color: #ffffff;
+  padding: 0.95rem 2.25rem;
+  min-height: 3rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.35s ease;
+  border: 1px solid rgba(199, 125, 141, 0.35);
+  border-radius: 9999px;
+  box-shadow: 0 3px 14px rgba(168, 99, 114, 0.22);
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  text-align: center;
+}
+.btn-coral:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(168, 99, 114, 0.32);
+  background: linear-gradient(135deg, var(--blush-l), var(--blush));
+}
+.btn-coral:focus-visible {
+  outline: 2px solid var(--blush-d);
+  outline-offset: 3px;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(44, 36, 32, 0.2);
+  color: var(--ink);
+  padding: 0.875rem 2.25rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.3s, background 0.3s;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 9999px;
+}
+.btn-ghost:hover {
+  border-color: var(--blush);
+  background: rgba(212, 120, 138, 0.08);
+}
+
+/* ── Form inputs ────────────────────────────── */
+.field {
+  width: 100%;
+  background: var(--ivory-3);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 0.9rem 1.1rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0.5rem;
+}
+.field::placeholder { color: var(--muted); }
+.field:focus { border-color: var(--blush); }
+.field option { background: var(--ivory-2); }
+
+/* ── Section label ──────────────────────────── */
+.eyebrow {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blush);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Noise texture overlay ──────────────────── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* ── Coral line accent ──────────────────────── */
+.coral-line {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--blush);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Lightbox overrides ─────────────────────── */
+.yarl__root {
+  --yarl__color_backdrop: rgba(250, 248, 245, 0.97) !important;
+}
+.yarl__button {
+  color: var(--ink) !important;
+}
+
+/* ── WhatsApp float button ──────────────────── */
+.wa-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.wa-float:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+}
+
+/* ── Image hover shine ──────────────────────── */
+.photo-shine {
+  position: relative;
+  overflow: hidden;
+}
+.photo-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(255,255,255,0.12) 50%,
+    transparent 60%
+  );
+  background-size: 200% 200%;
+  background-position: 200% 200%;
+  transition: background-position 0.6s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+.photo-shine:hover::before {
+  background-position: -50% -50%;
+}
+
+/* ── Optional grain (unused on hero to keep photo clear) ─ */
+@keyframes grain {
+  0%,100% { transform: translate(0,0); }
+  50%      { transform: translate(-1%,1%); }
+}
+.grain-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+/* ── Petal float animation ──────────────────── */
+@keyframes float-up {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 0.7; }
+  100% { transform: translateY(-80px) rotate(25deg); opacity: 0; }
+}
+
+/* ── Soft section dividers ──────────────────── */
+.divider-wave {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blush-l), transparent);
+  border: none;
+  margin: 0;
+}
+
+/* ── Card surfaces ──────────────────────────── */
+.card-blush {
+  background: linear-gradient(145deg, rgba(212,120,138,0.07) 0%, rgba(212,120,138,0.02) 100%);
+  border: 1px solid rgba(212,120,138,0.18);
+  backdrop-filter: blur(8px);
+}
+
+.card-ivory {
+  background: linear-gradient(145deg, rgba(255,255,255,0.85) 0%, rgba(250,248,245,0.7) 100%);
+  border: 1px solid rgba(44,36,32,0.1);
+  backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-layer { animation: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
