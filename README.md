@@ -22,7 +22,7 @@ Put your photos in `/public/images/` and update the paths in `lib/config.ts`:
 |-----|------|------|
 | `heroImage` | `/public/images/hero.jpg` | 1800×1200 |
 | `coupleImage` | `/public/images/couple.jpg` | 900×1200 |
-| `seo.ogImage` | `/public/images/og-abhishek-anjima.jpg` | 1200×630 |
+| `seo.ogImage` | `/public/images/og-invite.jpg` | 1200×630 |
 | `gallery[n].src` | `/public/images/gallery-1.jpg` … | 900px wide |
 
 For local images use: `src: "/images/hero.jpg"` (no `https://`)

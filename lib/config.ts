@@ -27,13 +27,13 @@ export const wedding = {
   seo: {
     title: "Abhishek & Anjima — Wedding Invitation",
     description:
-      "Join us as we celebrate the wedding of Abhishek & Anjima on Sunday, January 10, 2027 at the bride's home. Muhurtham 11:00 AM – 12:00 PM, reception from 4 PM onwards at the groom's home, Thiruvallur.",
+      "Join us for the wedding of Abhishek & Anjima — Sunday, 10 January 2027. Muhurtham 11 AM, reception from 4 PM.",
     // Fallback site URL. On Vercel the real production domain is detected
     // automatically (VERCEL_PROJECT_PRODUCTION_URL) — see app/layout.tsx.
-    url: "https://abhishek-weds-anjima.vercel.app",
+    url: "https://abhishekandanjima.vercel.app",
     // Static JPEG path, resolved against the site URL. Rename the file when the
     // image changes so WhatsApp can't serve a cached copy of the old one.
-    ogImage: "/images/og-abhishek-anjima.jpg",
+    ogImage: "/images/og-invite.jpg",
   },
 
   event: {
