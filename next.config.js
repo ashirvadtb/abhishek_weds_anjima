@@ -11,7 +11,7 @@ const nextConfig = {
     return [
       {
         // Cache OG image so WhatsApp / Facebook can fetch it reliably
-        source: "/images/og.jpg",
+        source: "/images/og-invite.jpg",
         headers: [
           {
             key: "Cache-Control",
