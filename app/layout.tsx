@@ -18,13 +18,22 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+/**
+ * WhatsApp fetches og:image from an absolute URL, so it must point at THIS
+ * deployment's domain. On Vercel, use the project's production domain;
+ * locally / elsewhere fall back to the URL in lib/config.ts.
+ */
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : wedding.seo.url;
+
 /** Stable static JPEG — WhatsApp rejects / mishandles hashed Next.js OG routes */
-const OG_IMAGE = wedding.seo.ogImage;
+const OG_IMAGE = new URL(wedding.seo.ogImage, SITE_URL).toString();
 
 export const metadata: Metadata = {
   title: wedding.seo.title,
   description: wedding.seo.description,
-  metadataBase: new URL(wedding.seo.url),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },

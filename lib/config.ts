@@ -28,11 +28,12 @@ export const wedding = {
     title: "Abhishek & Anjima — Wedding Invitation",
     description:
       "Join us as we celebrate the wedding of Abhishek & Anjima on Sunday, January 10, 2027 at the bride's home. Muhurtham 11:00 AM – 12:00 PM, reception from 4 PM onwards at the groom's home, Thiruvallur.",
-    // Must match the live Vercel domain (WhatsApp fetches og:image from this host)
-    // TODO: update once the new Vercel domain is live
-    url: "https://arun-weds-anusree.vercel.app",
-    // Static JPEG only — no query strings / hashed Next OG routes (WhatsApp breaks on those)
-    ogImage: "https://arun-weds-anusree.vercel.app/images/og.jpg",
+    // Fallback site URL. On Vercel the real production domain is detected
+    // automatically (VERCEL_PROJECT_PRODUCTION_URL) — see app/layout.tsx.
+    url: "https://abhishek-weds-anjima.vercel.app",
+    // Static JPEG path, resolved against the site URL. Rename the file when the
+    // image changes so WhatsApp can't serve a cached copy of the old one.
+    ogImage: "/images/og-abhishek-anjima.jpg",
   },
 
   event: {
