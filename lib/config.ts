@@ -19,9 +19,8 @@ export const wedding = {
   malayalamDate: "",
 
   contact: {
-    // TODO: replace with Abhishek / Anjima family contact number
-    phone: "7561053532",
-    whatsapp: "917561053532",
+    phone: "9048595774",
+    whatsapp: "919048595774",
   },
 
   seo: {
